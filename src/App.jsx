@@ -13,6 +13,7 @@ import FeaturedCase from './components/FeaturedCase';
 import ServicesSection from './components/ServicesSection';
 import StackStrip from './components/StackStrip';
 import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
 import ProjectModal from './components/ProjectModal';
 import { Reveal, ScrollProgressBar } from './components/MotionPrimitives';
 
@@ -78,7 +79,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <ScrollProgressBar/>
+      <ScrollProgressBar />
       <Navbar
         theme={theme}
         onToggleTheme={() => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))}
@@ -126,30 +127,36 @@ export default function App() {
             </div>
           </div>
 
-         <div className="grid gap-5 md:grid-cols-2">
-  {visibleProjects.map((project, index) => (
-    <Reveal key={project.id} delay={index * 80}>
-      <ProjectCard project={project} onSelect={setSelectedProject} />
-    </Reveal>
-  ))}
-</div>
-<Reveal><FeaturedCase project={featuredProject} /></Reveal>
-<Reveal delay={60}><ServicesSection services={servicesData} /></Reveal>
-<Reveal delay={80}><StackStrip layers={STACK_LAYERS} /></Reveal>
-<Reveal delay={100}>
-  <ContactSection lead={lead} onChangeLead={setLead} onSubmit={handleLeadSubmit} />
-</Reveal>
+          <div className="grid gap-5 md:grid-cols-2">
+            {visibleProjects.map((project, index) => (
+              <Reveal key={project.id} delay={index * 80}>
+                <ProjectCard project={project} onSelect={setSelectedProject} />
+              </Reveal>
+            ))}
+          </div>
         </section>
 
-        <FeaturedCase project={featuredProject} />
-        <ServicesSection services={servicesData} />
-        <StackStrip layers={STACK_LAYERS} />
-        <ContactSection
-          lead={lead}
-          onChangeLead={setLead}
-          onSubmit={handleLeadSubmit}
-        />
+        <Reveal>
+          <FeaturedCase project={featuredProject} />
+        </Reveal>
+        <Reveal delay={60}>
+          <ServicesSection services={servicesData} />
+        </Reveal>
+        <Reveal delay={80}>
+          <StackStrip layers={STACK_LAYERS} />
+        </Reveal>
+        <Reveal delay={100}>
+          <ContactSection
+            lead={lead}
+            onChangeLead={setLead}
+            onSubmit={handleLeadSubmit}
+          />
+        </Reveal>
       </main>
+
+      <Reveal delay={80}>
+        <Footer whatsappUrl={quickWhatsApp} />
+      </Reveal>
 
       <ProjectModal
         project={selectedProject}
